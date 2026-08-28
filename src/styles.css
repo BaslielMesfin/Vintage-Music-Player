@@ -153,6 +153,7 @@ button { border: 0; background: none; }
 .empty-home > p { font: 500 10px 'DM Mono'; letter-spacing: .16em; }
 .empty-home h1 { font: 700 clamp(44px, 7vw, 96px)/.9 'Space Grotesk'; letter-spacing: -.075em; margin: 10px 0 32px; }
 .empty-home > span { margin-top: 14px; color: var(--muted); font-size: 10px; }
+.empty-actions { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; }
 .primary-button, .secondary-button { min-height: 44px; padding: 0 18px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-size: 11px; font-weight: 700; }
 .primary-button { background: var(--ink); color: var(--paper); }
 .secondary-button { border: 1px solid var(--line); background: var(--panel); }

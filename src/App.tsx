@@ -189,6 +189,32 @@ export default function App() {
     window.setTimeout(() => void audioRef.current?.play().then(() => setIsPlaying(true)), 0)
   }
 
+  async function loadDemo() {
+    setIsImporting(true)
+    try {
+      const response = await fetch('/demo.mp3')
+      if (!response.ok) throw new Error('Demo unavailable')
+      const file = await response.blob()
+      const demo: Track = {
+        id: crypto.randomUUID(),
+        title: 'Neon Static',
+        artist: 'Music Player Demo',
+        album: 'First Pressing',
+        duration: 15,
+        file,
+        addedAt: Date.now(),
+        playCount: 0,
+        favorite: false,
+      }
+      await saveTrack(demo)
+      setTracks((items) => [demo, ...items])
+      setCurrentId(demo.id)
+      setProgress(0)
+    } finally {
+      setIsImporting(false)
+    }
+  }
+
   async function importFiles(event: ChangeEvent<HTMLInputElement>) {
     const files = Array.from(event.target.files ?? []).filter((file) => file.type.startsWith('audio/'))
     if (!files.length) return
@@ -349,6 +375,7 @@ export default function App() {
               if (audioRef.current) audioRef.current.volume = value
             }}
             onImport={() => fileInput.current?.click()}
+            onDemo={loadDemo}
             onOpenQueue={() => setShowQueue(true)}
             onPlay={playTrack}
             onPrevious={() => seek(0)}
@@ -426,6 +453,7 @@ type HomeProps = {
   onSeek: (value: number) => void
   onVolume: (value: number) => void
   onImport: () => void
+  onDemo: () => void
   onOpenQueue: () => void
   onPlay: (track: Track) => void
   onPrevious: () => void
@@ -436,18 +464,18 @@ type HomeProps = {
 }
 
 function HomeView(props: HomeProps) {
-  if (!props.track) return <EmptyHome world={props.world} onImport={props.onImport} />
+  if (!props.track) return <EmptyHome world={props.world} onImport={props.onImport} onDemo={props.onDemo} />
   const readyProps = { ...props, track: props.track }
   return props.world === 'modern' ? <ModernPlayer {...readyProps} /> : <VinylPlayer {...readyProps} />
 }
 
-function EmptyHome({ world, onImport }: { world: World; onImport: () => void }) {
+function EmptyHome({ world, onImport, onDemo }: { world: World; onImport: () => void; onDemo: () => void }) {
   return (
     <section className="empty-home">
       <div className="empty-orbit"><Disc3 /></div>
       <p>{world === 'modern' ? 'YOUR PRIVATE LISTENING SPACE' : 'THE TURNTABLE IS WAITING'}</p>
       <h1>Bring your music<br />into focus.</h1>
-      <button className="primary-button" onClick={onImport}><Import /> Import music</button>
+      <div className="empty-actions"><button className="primary-button" onClick={onImport}><Import /> Import music</button><button className="secondary-button" onClick={onDemo}><Play /> Try the demo</button></div>
       <span>MP3, M4A, WAV, FLAC and other browser-supported audio</span>
     </section>
   )

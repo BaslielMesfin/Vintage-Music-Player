@@ -10,6 +10,7 @@ The first release includes two complete presentations over one shared library:
 ## Features
 
 - Local audio import with embedded metadata and artwork extraction
+- One-click freely licensed demo track for testing the player immediately
 - App-managed offline storage using IndexedDB
 - Instant world switching without losing the current page or playback state
 - Songs, albums, artists, playlists, favorites, and recent collections
@@ -41,4 +42,3 @@ npm run build
 ## Product direction
 
 See [docs/DESIGN.md](docs/DESIGN.md) for the agreed experience, interaction rules, and delivery phases.
-
